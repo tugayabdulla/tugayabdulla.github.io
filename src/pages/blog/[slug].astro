@@ -9,20 +9,25 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
-const date = post.data.date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+const date = post.data.date.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
 ---
 
 <Base title={post.data.title} description={post.data.description}>
   <article>
+    <p class="date">{date}</p>
     <h1>{post.data.title}</h1>
-    <p class="muted">{date}</p>
-    <Content />
+    <div class="body"><Content /></div>
   </article>
-  <p><a href="/blog/">More posts</a></p>
 </Base>
 
 <style>
-  article :global(h2) { margin-top: 2.25rem; }
-  article :global(ul), article :global(ol) { padding-left: 1.25rem; }
-  article :global(li) { margin-bottom: 0.35rem; }
+  article { max-width: 700px; }
+  .date { font-weight: 700; margin: 0 0 8px; }
+  h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.05; letter-spacing: -1px; margin: 0 0 32px; font-weight: 800; }
+  .body { font-size: 18px; line-height: 1.65; }
+  .body :global(h2) { font-size: 22px; margin: 40px 0 12px; }
+  .body :global(p) { margin: 0 0 16px; }
+  .body :global(ul) { padding-left: 20px; }
+  .body :global(li) { margin-bottom: 6px; }
+  .body :global(a) { text-decoration-color: var(--accent); text-underline-offset: 3px; }
 </style>

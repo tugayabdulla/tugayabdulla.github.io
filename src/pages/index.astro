@@ -2,19 +2,12 @@
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 
-const posts = (await getCollection("blog", ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 3);
+const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
 
-const merged = [
-  {
-    repo: "scrapy/scrapy",
-    number: 8532,
-    title: "Ignore sitemaps without a root element instead of raising StopIteration",
-  },
-];
-
-const inReview = [
+const prs = [
+  { repo: "scrapy/scrapy", number: 8532, title: "Ignore sitemaps without a root element instead of raising StopIteration", merged: true },
   { repo: "aio-libs/aiohttp", number: 14508, title: "Send cookies back as the server sent them" },
   { repo: "lxml/lxml", number: 622, title: "Pass resolve_base_href and handle_failures on in make_links_absolute()" },
   { repo: "lxml/lxml", number: 623, title: "Keep base_url when fragment_fromstring() creates a parent" },
@@ -22,107 +15,88 @@ const inReview = [
   { repo: "autoscrape-labs/pydoll", number: 482, title: "Register WEBGL_shader_pixel_local_storage" },
 ];
 
-const date = (d: Date) =>
-  d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+const date = (d: Date) => d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
 ---
 
-<Base
-  title="Tugay Abdullazade"
-  description="Tugay Abdullazade. I write scrapers in Python, mostly for sites with anti-bot protection."
->
-  <section class="intro">
-    <h1>Hi, I'm Tugay.</h1>
-    <p class="lead">
-      I write scrapers for a living, mostly in Python. I work remotely, on GMT+4.
+<Base title="Tugay Abdullazade" description="I write scrapers in Python, mostly for sites with anti-bot protection. Remote, GMT+4.">
+  <header class="top">
+    <div>
+      <h1>Tugay<br />Abdullazade</h1>
+      <p class="sub">Scrapers, anti-bot, browsers. Python. Remote, GMT+4<span class="accent">.</span></p>
+    </div>
+    <nav>
+      <a href="mailto:abdullazadetuqay@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/tugay-abdullazade">LinkedIn</a>
+      <a href="https://github.com/tugayabdulla">GitHub</a>
+      <a href="https://www.upwork.com/freelancers/~0119d5912d31d2922a">Upwork</a>
+      <a href="/cv.pdf">CV</a>
+    </nav>
+  </header>
+
+  <div class="about">
+    <p>
+      I write scrapers for a living, mostly in Python. A lot of my time goes into sites that don't want to be
+      scraped: Cloudflare, Akamai, DataDome, PerimeterX, Kasada. When a crawler gets blocked or starts returning
+      half the data, I'm usually the one figuring out why. Right now that's around 300 domains.
     </p>
     <p>
-      A lot of my time goes into sites that don't want to be scraped: Cloudflare, Akamai, DataDome,
-      PerimeterX, Kasada. When a crawler gets blocked or starts returning half the data, I'm usually the one
-      figuring out why. Right now that's around 300 domains.
+      Most of my work has come through <a href="https://www.upwork.com/freelancers/~0119d5912d31d2922a">Upwork</a>. MSc in
+      Computer Science from Eötvös Loránd University. I'm looking for a remote job in web data or data engineering.
     </p>
-    <p class="muted">
-      Most of my work has come through Upwork (Top Rated Plus, 166 contracts). MSc in Computer Science from
-      Eötvös Loránd University in Budapest.
-    </p>
-  </section>
+  </div>
 
-  <section id="projects">
-    <h2>Projects</h2>
+  <h2 class="section">Projects</h2>
+  <div class="row">
+    <a href="https://github.com/tugayabdulla/headless-on-lambda">headless-on-lambda</a>
+    <div>
+      Getting a browser to run on AWS Lambda took me way longer than it should have, so I wrote down setups that
+      actually work: 17 of them, for Selenium, Playwright, Camoufox, nodriver and 8 other libraries. CI deploys all
+      of them to real Lambda every week.
+    </div>
+  </div>
+  <div class="row">
+    <a href="https://github.com/tugayabdulla/tripadvisor-reviews-api">tripadvisor-reviews-api</a>
+    <div>
+      Scrapes TripAdvisor through its internal GraphQL API. It's at 218 million reviews now, about 500 GB in
+      Postgres, and it restarts itself when something stalls.
+    </div>
+  </div>
 
-    <article class="item">
-      <h3><a href="https://github.com/tugayabdulla/headless-on-lambda">headless-on-lambda</a></h3>
-      <p>
-        Getting a browser to run on AWS Lambda took me way longer than it should have, so I wrote down
-        setups that actually work: 17 of them, for Selenium, Playwright, Camoufox, nodriver and 8 other
-        libraries. Every week CI deploys all of them to real Lambda and checks they still work.
-        <a href="https://github.com/tugayabdulla/headless-on-lambda/blob/main/WHY.md">WHY.md</a> has what
-        breaks and why.
-      </p>
-    </article>
+  <h2 class="section" id="writing">Writing</h2>
+  {posts.map((post) => (
+    <div class="row">
+      <b>{date(post.data.date)}</b>
+      <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+    </div>
+  ))}
 
-    <article class="item">
-      <h3><a href="https://github.com/tugayabdulla/tripadvisor-reviews-api">tripadvisor-reviews-api</a></h3>
-      <p>
-        Scrapes TripAdvisor through its internal GraphQL API. It's at 218 million reviews now, about 500 GB
-        in Postgres, and it restarts itself when something stalls, so I mostly leave it alone.
-      </p>
-    </article>
-  </section>
+  <h2 class="section">Open source</h2>
+  {prs.map((pr) => (
+    <div class="row">
+      <a href={`https://github.com/${pr.repo}/pull/${pr.number}`}>{pr.repo.split("/")[1]}#{pr.number}</a>
+      <div>
+        {pr.title}
+        {pr.merged ? <span class="accent"> merged</span> : <span class="muted"> in review</span>}
+      </div>
+    </div>
+  ))}
 
-  <section id="open-source">
-    <h2>Open source</h2>
-    <p>Bugs I ran into in libraries I use, and fixed.</p>
-    <h3>Merged</h3>
-    <ul class="prs">
-      {merged.map((pr) => (
-        <li>
-          <a href={`https://github.com/${pr.repo}/pull/${pr.number}`}>{pr.repo}#{pr.number}</a>
-          <span>{pr.title}</span>
-        </li>
-      ))}
-    </ul>
-    <h3>Waiting for review</h3>
-    <ul class="prs">
-      {inReview.map((pr) => (
-        <li>
-          <a href={`https://github.com/${pr.repo}/pull/${pr.number}`}>{pr.repo}#{pr.number}</a>
-          <span>{pr.title}</span>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <section id="writing">
-    <h2>Writing</h2>
-    {posts.length === 0 && <p class="muted">Nothing yet.</p>}
-    <ul class="posts">
-      {posts.map((post) => (
-        <li>
-          <a href={`/blog/${post.id}/`}>{post.data.title}</a>
-          <span class="muted">{date(post.data.date)}</span>
-        </li>
-      ))}
-    </ul>
-    <p><a href="/blog/">All posts</a></p>
-  </section>
-
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>
-      I'm looking for a remote job in web data or data engineering (I'm on GMT+4). Email is best:
-      <a href="mailto:abdullazadetuqay@gmail.com">abdullazadetuqay@gmail.com</a>. I'm also on
-      <a href="https://www.linkedin.com/in/tugay-abdullazade">LinkedIn</a>. <a href="/cv.pdf">CV (PDF)</a>
-    </p>
-  </section>
+  <h2 class="section" id="contact">Contact</h2>
+  <p class="contact">
+    Email is best: <a href="mailto:abdullazadetuqay@gmail.com">abdullazadetuqay@gmail.com</a>. I'm also on
+    <a href="https://www.linkedin.com/in/tugay-abdullazade">LinkedIn</a>. <a href="/cv.pdf">CV (PDF)</a>
+  </p>
 </Base>
 
 <style>
-  .lead { font-size: 1.12rem; }
-  .item { margin-bottom: 1.75rem; }
-  .item p { margin: 0; }
-  #open-source h3 { margin-top: 1.5rem; font-size: 0.95rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
-  ul.prs, ul.posts { list-style: none; padding: 0; margin: 0 0 1rem; }
-  ul.prs li { display: flex; flex-direction: column; padding: 0.45rem 0; border-bottom: 1px solid var(--line); }
-  ul.prs li a { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9rem; }
-  ul.posts li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: 0.4rem 0; }
+  header.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 24px; padding-bottom: 40px; border-bottom: 4px solid var(--rule); }
+  h1 { font-size: clamp(42px, 8vw, 68px); line-height: 0.95; letter-spacing: -2px; margin: 0; font-weight: 800; text-transform: uppercase; }
+  .sub { font-size: 20px; margin: 16px 0 0; }
+  header.top nav { display: flex; flex-direction: column; gap: 4px; text-align: right; }
+  header.top nav a { font-weight: 600; text-decoration: none; font-size: 15px; }
+  @media (max-width: 600px) { header.top nav { flex-direction: row; flex-wrap: wrap; gap: 6px 16px; text-align: left; } }
+  .about { max-width: 680px; margin-top: 36px; font-size: 18px; line-height: 1.6; }
+  .about p { margin: 0 0 14px; }
+  .muted { color: var(--muted); }
+  .contact { font-size: 17px; line-height: 1.6; margin-top: 18px; }
 </style>

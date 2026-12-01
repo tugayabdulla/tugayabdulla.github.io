@@ -6,6 +6,7 @@ interface Props {
 const { title, description } = Astro.props;
 const fullTitle = title === "Tugay Abdullazade" ? title : `${title} | Tugay Abdullazade`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const isHome = Astro.url.pathname === "/";
 ---
 
 <!doctype html>
@@ -23,81 +24,70 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:type" content="website" />
   </head>
   <body>
-    <header class="site">
-      <a class="name" href="/">Tugay Abdullazade</a>
-      <nav>
-        <a href="/#projects">Projects</a>
-        <a href="/#open-source">Open source</a>
-        <a href="/blog/">Blog</a>
-        <a href="/#contact">Contact</a>
-      </nav>
-    </header>
-    <main>
+    <div class="wrap">
+      {!isHome && (
+        <header class="bar">
+          <a class="home" href="/">Tugay Abdullazade</a>
+          <nav><a href="/blog/">Blog</a><a href="/#contact">Contact</a></nav>
+        </header>
+      )}
       <slot />
-    </main>
-    <footer class="site">
-      <a href="https://github.com/tugayabdulla">GitHub</a>
-      <a href="https://www.linkedin.com/in/tugay-abdullazade">LinkedIn</a>
-      <a href="mailto:abdullazadetuqay@gmail.com">Email</a>
-      <a href="/cv.pdf">CV</a>
-    </footer>
+      <footer>
+        <a href="mailto:abdullazadetuqay@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/tugay-abdullazade">LinkedIn</a>
+        <a href="https://github.com/tugayabdulla">GitHub</a>
+        <a href="https://www.upwork.com/freelancers/~0119d5912d31d2922a">Upwork</a>
+        <a href="/cv.pdf">CV</a>
+      </footer>
+    </div>
   </body>
 </html>
 
 <style is:global>
   :root {
-    --bg: #fbfaf7;
-    --fg: #1d1d1b;
-    --muted: #5d5d58;
-    --line: #e4e1d9;
-    --accent: #1f6f5c;
-    --code-bg: #f0eee8;
-    color-scheme: light dark;
+    --bg: #ffffff;
+    --fg: #0d0d0d;
+    --muted: #4a4a4a;
+    --line: #dcdcdc;
+    --rule: #0d0d0d;
+    --accent: #d9481f;
+    --code-bg: #f3f3f3;
+    color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #151614;
-      --fg: #e8e6e1;
-      --muted: #a3a19a;
-      --line: #2c2d2a;
-      --accent: #6cc4a8;
-      --code-bg: #20211e;
+      --bg: #111111;
+      --fg: #f2f2f2;
+      --muted: #b0b0b0;
+      --line: #2e2e2e;
+      --rule: #f2f2f2;
+      --accent: #ff7a50;
+      --code-bg: #1c1c1c;
+      color-scheme: dark;
     }
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0 auto;
-    max-width: 44rem;
-    padding: 0 1.25rem;
-    background: var(--bg);
-    color: var(--fg);
-    font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  }
-  a { color: var(--accent); text-underline-offset: 0.18em; }
-  a:hover { text-decoration-thickness: 2px; }
-  h1, h2, h3 { line-height: 1.25; letter-spacing: -0.01em; }
-  h1 { font-size: 2rem; margin: 0 0 0.75rem; }
-  h2 { font-size: 1.3rem; margin: 3rem 0 1rem; }
-  h3 { font-size: 1.05rem; margin: 0 0 0.25rem; }
-  p { margin: 0 0 1rem; }
-  code, pre { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 0.88em; }
-  code { background: var(--code-bg); padding: 0.1em 0.3em; border-radius: 4px; }
-  pre { background: var(--code-bg); padding: 0.9rem 1rem; border-radius: 6px; overflow-x: auto; line-height: 1.5; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 48px 40px; }
+  @media (max-width: 600px) { .wrap { padding: 32px 18px; } }
+  a { color: var(--fg); }
+  a:hover { color: var(--accent); }
+  .accent { color: var(--accent); }
+  h2.section { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; margin: 56px 0 0; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+  .row { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.5; }
+  .row > a:first-child, .row > b:first-child { font-weight: 700; }
+  @media (max-width: 600px) { .row { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+  header.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 16px; border-bottom: 4px solid var(--rule); margin-bottom: 40px; }
+  header.bar .home { font-weight: 800; text-transform: uppercase; letter-spacing: -0.5px; font-size: 20px; text-decoration: none; }
+  header.bar nav { display: flex; gap: 20px; font-weight: 600; font-size: 15px; }
+  header.bar nav a { text-decoration: none; }
+  footer { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 72px; padding-top: 16px; border-top: 4px solid var(--rule); font-weight: 600; font-size: 15px; }
+  footer a { text-decoration: none; }
+  code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; }
+  code { background: var(--code-bg); padding: 0.1em 0.3em; }
+  pre { background: var(--code-bg); padding: 14px 16px; overflow-x: auto; line-height: 1.5; }
   pre code { background: none; padding: 0; }
-  table { border-collapse: collapse; width: 100%; margin: 0 0 1.25rem; font-size: 0.92em; }
-  th, td { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--line); }
-  th { font-weight: 600; }
-  .muted { color: var(--muted); }
-  header.site, footer.site {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.25rem;
-    align-items: baseline;
-    padding: 1.5rem 0;
-  }
-  header.site { justify-content: space-between; border-bottom: 1px solid var(--line); margin-bottom: 2.5rem; }
-  header.site .name { font-weight: 700; color: var(--fg); text-decoration: none; }
-  header.site nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: 0.95rem; }
-  footer.site { border-top: 1px solid var(--line); margin-top: 4rem; font-size: 0.95rem; }
+  table { border-collapse: collapse; margin: 0 0 20px; font-size: 15px; }
+  th, td { text-align: left; padding: 6px 14px 6px 0; border-bottom: 1px solid var(--line); }
+  th { border-bottom: 2px solid var(--rule); }
 </style>
