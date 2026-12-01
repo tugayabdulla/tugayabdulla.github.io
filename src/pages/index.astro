@@ -25,6 +25,7 @@ const date = (d: Date) => d.toLocaleDateString("en-GB", { day: "2-digit", month:
       <p class="sub">Scrapers, anti-bot, browsers. Python. Remote, GMT+4<span class="accent">.</span></p>
     </div>
     <nav>
+      <a href="/blog/">Blog</a>
       <a href="mailto:abdullazadetuqay@gmail.com">Email</a>
       <a href="https://www.linkedin.com/in/tugay-abdullazade">LinkedIn</a>
       <a href="https://github.com/tugayabdulla">GitHub</a>
@@ -62,7 +63,7 @@ const date = (d: Date) => d.toLocaleDateString("en-GB", { day: "2-digit", month:
     </div>
   </div>
 
-  <h2 class="section" id="writing">Writing</h2>
+  <h2 class="section" id="writing"><a href="/blog/">Writing</a></h2>
   {posts.map((post) => (
     <div class="row">
       <b>{date(post.data.date)}</b>
@@ -98,5 +99,6 @@ const date = (d: Date) => d.toLocaleDateString("en-GB", { day: "2-digit", month:
   .about { max-width: 680px; margin-top: 36px; font-size: 18px; line-height: 1.6; }
   .about p { margin: 0 0 14px; }
   .muted { color: var(--muted); }
+  h2.section a { text-decoration: none; }
   .contact { font-size: 17px; line-height: 1.6; margin-top: 18px; }
 </style>
