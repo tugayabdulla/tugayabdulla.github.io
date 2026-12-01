@@ -18,11 +18,11 @@ const prs = [
 const date = (d: Date) => d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
 ---
 
-<Base title="Tugay Abdullazade" description="I write scrapers in Python, mostly for sites with anti-bot protection. Remote, GMT+4.">
+<Base title="Tugay Abdullazade" description="Data engineer building pipelines from hard-to-scrape websites. 300+ sources in production. Python, Postgres, AWS. Remote, GMT+4.">
   <header class="top">
     <div>
       <h1>Tugay<br />Abdullazade</h1>
-      <p class="sub">Scrapers, anti-bot, browsers. Python. Remote, GMT+4<span class="accent">.</span></p>
+      <p class="sub">Data engineer. Pipelines that start on hard websites. Python, Postgres, AWS. Remote, GMT+4<span class="accent">.</span></p>
     </div>
     <nav>
       <a href="/blog/">Blog</a>
@@ -35,16 +35,45 @@ const date = (d: Date) => d.toLocaleDateString("en-GB", { day: "2-digit", month:
 
   <div class="about">
     <p>
-      I'm a Python developer working on web scraping, mostly the hard part of it: sites behind Cloudflare, Akamai,
-      DataDome and other anti-bot systems. The fix there is usually in TLS fingerprints, browser automation or
-      the site's own internal API, not in the HTML.
+      I build data pipelines that start on websites that don't want to be scraped.
     </p>
     <p>
-      I've done this as a freelancer on <a href="https://www.upwork.com/freelancers/~0119d5912d31d2922a">Upwork</a>
-      for the past few years. More recently I've been writing about what I run into and contributing fixes to the
-      open-source libraries I use, like Scrapy, aiohttp and lxml. I'm looking for a remote job in web data or
-      data engineering.
+      Since 2023 I've worked on contract for a location-data company, where I look after more than 300 of their
+      sources. Writing a scraper is the easy part. The hard part is noticing when one quietly breaks: a site
+      changes its layout or puts Cloudflare in front, the run still finishes, and you get half the rows. So every
+      run is compared with the last one before the data goes anywhere.
     </p>
+    <p>
+      Before that I worked as a data engineer on Airflow and Lambda pipelines. In early 2023 we also hooked GPT up
+      to client email, back when the context window was a few thousand tokens. I've freelanced on
+      <a href="https://www.upwork.com/freelancers/~0119d5912d31d2922a">Upwork</a> since 2021, mostly the scraping
+      jobs other people gave up on.
+    </p>
+    <p>
+      I'm looking for a remote data engineering role. I'm on GMT+4 and used to working US and European hours.
+    </p>
+  </div>
+
+  <h2 class="section">Experience</h2>
+  <div class="row">
+    <b>Location data<br /><span class="muted when">2023 - now</span></b>
+    <div>
+      Data engineer (contract). Ingestion from 300+ external sources into one location dataset: incremental and
+      resumable runs, parallel workers, run-over-run checks, Docker on AWS Fargate.
+    </div>
+  </div>
+  <div class="row">
+    <b>Previous role<br /><span class="muted when">2022 - 2023</span></b>
+    <div>
+      Data engineer. Airflow pipelines and AWS Lambda, plus an early LLM system that drafted replies to client
+      emails from a document knowledge base, with a salesperson approving each one.
+    </div>
+  </div>
+  <div class="row">
+    <b>Upwork<br /><span class="muted when">2021 - now</span></b>
+    <div>
+      160+ jobs, Top Rated Plus, 100% job success. Mostly scraping and ETL for sites behind anti-bot protection.
+    </div>
   </div>
 
   <h2 class="section">Projects</h2>
@@ -59,8 +88,10 @@ const date = (d: Date) => d.toLocaleDateString("en-GB", { day: "2-digit", month:
   <div class="row">
     <a href="https://github.com/tugayabdulla/tripadvisor-reviews-api">tripadvisor-reviews-api</a>
     <div>
-      Scrapes TripAdvisor through its internal GraphQL API. It's at 218 million reviews now, about 500 GB in
-      Postgres, and it restarts itself when something stalls.
+      My own dataset: 218 million TripAdvisor reviews, pulled through the site's internal GraphQL API. 504 GB in
+      Postgres, hash-partitioned 256 ways so a lookup reads one partition instead of the whole table. Loads are
+      idempotent, so a rerun never duplicates anything, a watchdog restarts whatever stalls, and a FastAPI
+      serves it.
     </div>
   </div>
 
@@ -99,6 +130,7 @@ const date = (d: Date) => d.toLocaleDateString("en-GB", { day: "2-digit", month:
   .about { max-width: 820px; margin-top: 36px; font-size: 19px; line-height: 1.6; }
   .about p { margin: 0 0 14px; }
   .muted { color: var(--muted); }
+  .when { font-weight: 400; font-size: 14px; }
   h2.section a { text-decoration: none; }
   .contact { font-size: 17px; line-height: 1.6; margin-top: 18px; }
 </style>
