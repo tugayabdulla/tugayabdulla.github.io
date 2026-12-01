@@ -1,0 +1,134 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+
+const posts = (await getCollection("blog", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const merged = [
+  {
+    repo: "scrapy/scrapy",
+    number: 8532,
+    title: "Ignore sitemaps without a root element instead of raising StopIteration",
+  },
+];
+
+const inReview = [
+  { repo: "aio-libs/aiohttp", number: 14508, title: "Send cookies back as the server sent them" },
+  { repo: "lxml/lxml", number: 622, title: "Pass resolve_base_href and handle_failures on in make_links_absolute()" },
+  { repo: "lxml/lxml", number: 623, title: "Keep base_url when fragment_fromstring() creates a parent" },
+  { repo: "autoscrape-labs/pydoll", number: 481, title: "Continue every request paused for proxy authentication" },
+  { repo: "autoscrape-labs/pydoll", number: 482, title: "Register WEBGL_shader_pixel_local_storage" },
+];
+
+const date = (d: Date) =>
+  d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+---
+
+<Base
+  title="Tugay Abdullazade"
+  description="Python engineer in Baku. I build web data pipelines that keep returning the right data: scraping, anti-bot, browser automation."
+>
+  <section class="intro">
+    <h1>Hi, I'm Tugay.</h1>
+    <p class="lead">
+      I'm a Python engineer in Baku, Azerbaijan. I build web data pipelines that keep returning the right
+      data: crawlers that survive redesigns and anti-bot systems, and the monitoring that tells me when one
+      quietly stops working.
+    </p>
+    <p>
+      Most of my work sits low in the stack. HTTP and TLS fingerprints, browser automation, a site's own
+      internal APIs, and the reasons a scraper works on my machine but fails somewhere else. I keep crawlers
+      running across 300+ domains protected by Cloudflare, Akamai, DataDome, PerimeterX and Kasada.
+    </p>
+    <p class="muted">
+      6,700+ hours, 166 contracts and 100% job success on Upwork (Top Rated Plus). MSc in Computer Science
+      (AI) from Eötvös Loránd University.
+    </p>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+
+    <article class="item">
+      <h3><a href="https://github.com/tugayabdulla/headless-on-lambda">headless-on-lambda</a></h3>
+      <p>
+        Tested setups for running 12 Python browser automation libraries on AWS Lambda: Selenium,
+        SeleniumBase, Playwright, Patchright, Camoufox, nodriver, zendriver, pydoll, crawl4ai and more, in 17
+        recipes across Chrome, Chromium, Firefox and WebKit. CI deploys every recipe to real Lambda each week
+        and records cold and warm call times, peak memory and what each call leaves behind.
+        <a href="https://github.com/tugayabdulla/headless-on-lambda/blob/main/WHY.md">WHY.md</a> explains
+        each failure and its fix.
+      </p>
+    </article>
+
+    <article class="item">
+      <h3><a href="https://github.com/tugayabdulla/tripadvisor-reviews-api">tripadvisor-reviews-api</a></h3>
+      <p>
+        An async collection pipeline over TripAdvisor's internal GraphQL API, with a FastAPI service on top.
+        It holds 218 million reviews (504 GB in PostgreSQL 16, hash-partitioned 256 ways) and restarts itself:
+        every run appends and resumes, and a watchdog restarts stalled passes. Moving discovery from Selenium
+        to browser cookies replayed through curl_cffi took the browser out of the hot path.
+      </p>
+    </article>
+  </section>
+
+  <section id="open-source">
+    <h2>Open source</h2>
+    <p>Fixes I've contributed to the libraries I use every day.</p>
+    <h3>Merged</h3>
+    <ul class="prs">
+      {merged.map((pr) => (
+        <li>
+          <a href={`https://github.com/${pr.repo}/pull/${pr.number}`}>{pr.repo}#{pr.number}</a>
+          <span>{pr.title}</span>
+        </li>
+      ))}
+    </ul>
+    <h3>In review</h3>
+    <ul class="prs">
+      {inReview.map((pr) => (
+        <li>
+          <a href={`https://github.com/${pr.repo}/pull/${pr.number}`}>{pr.repo}#{pr.number}</a>
+          <span>{pr.title}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="writing">
+    <h2>Writing</h2>
+    {posts.length === 0 && <p class="muted">Nothing yet.</p>}
+    <ul class="posts">
+      {posts.map((post) => (
+        <li>
+          <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+          <span class="muted">{date(post.data.date)}</span>
+        </li>
+      ))}
+    </ul>
+    <p><a href="/blog/">All posts</a></p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>
+      I'm looking for a role in web data acquisition or data engineering, remote from Baku (GMT+4). Email me
+      at <a href="mailto:abdullazadetuqay@gmail.com">abdullazadetuqay@gmail.com</a>, or find me on
+      <a href="https://www.linkedin.com/in/tugay-abdullazade">LinkedIn</a> and
+      <a href="https://github.com/tugayabdulla">GitHub</a>. My CV is <a href="/cv.pdf">here (PDF)</a>.
+    </p>
+  </section>
+</Base>
+
+<style>
+  .lead { font-size: 1.12rem; }
+  .item { margin-bottom: 1.75rem; }
+  .item p { margin: 0; }
+  #open-source h3 { margin-top: 1.5rem; font-size: 0.95rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  ul.prs, ul.posts { list-style: none; padding: 0; margin: 0 0 1rem; }
+  ul.prs li { display: flex; flex-direction: column; padding: 0.45rem 0; border-bottom: 1px solid var(--line); }
+  ul.prs li a { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9rem; }
+  ul.posts li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: 0.4rem 0; }
+</style>

@@ -1,0 +1,103 @@
+---
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const fullTitle = title === "Tugay Abdullazade" ? title : `${title} | Tugay Abdullazade`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <header class="site">
+      <a class="name" href="/">Tugay Abdullazade</a>
+      <nav>
+        <a href="/#projects">Projects</a>
+        <a href="/#open-source">Open source</a>
+        <a href="/blog/">Blog</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site">
+      <a href="https://github.com/tugayabdulla">GitHub</a>
+      <a href="https://www.linkedin.com/in/tugay-abdullazade">LinkedIn</a>
+      <a href="mailto:abdullazadetuqay@gmail.com">Email</a>
+      <a href="/cv.pdf">CV</a>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #1d1d1b;
+    --muted: #5d5d58;
+    --line: #e4e1d9;
+    --accent: #1f6f5c;
+    --code-bg: #f0eee8;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151614;
+      --fg: #e8e6e1;
+      --muted: #a3a19a;
+      --line: #2c2d2a;
+      --accent: #6cc4a8;
+      --code-bg: #20211e;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto;
+    max-width: 44rem;
+    padding: 0 1.25rem;
+    background: var(--bg);
+    color: var(--fg);
+    font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  a { color: var(--accent); text-underline-offset: 0.18em; }
+  a:hover { text-decoration-thickness: 2px; }
+  h1, h2, h3 { line-height: 1.25; letter-spacing: -0.01em; }
+  h1 { font-size: 2rem; margin: 0 0 0.75rem; }
+  h2 { font-size: 1.3rem; margin: 3rem 0 1rem; }
+  h3 { font-size: 1.05rem; margin: 0 0 0.25rem; }
+  p { margin: 0 0 1rem; }
+  code, pre { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 0.88em; }
+  code { background: var(--code-bg); padding: 0.1em 0.3em; border-radius: 4px; }
+  pre { background: var(--code-bg); padding: 0.9rem 1rem; border-radius: 6px; overflow-x: auto; line-height: 1.5; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 1.25rem; font-size: 0.92em; }
+  th, td { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--line); }
+  th { font-weight: 600; }
+  .muted { color: var(--muted); }
+  header.site, footer.site {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    align-items: baseline;
+    padding: 1.5rem 0;
+  }
+  header.site { justify-content: space-between; border-bottom: 1px solid var(--line); margin-bottom: 2.5rem; }
+  header.site .name { font-weight: 700; color: var(--fg); text-decoration: none; }
+  header.site nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: 0.95rem; }
+  footer.site { border-top: 1px solid var(--line); margin-top: 4rem; font-size: 0.95rem; }
+</style>
