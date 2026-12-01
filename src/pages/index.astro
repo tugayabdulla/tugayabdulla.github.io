@@ -28,23 +28,21 @@ const date = (d: Date) =>
 
 <Base
   title="Tugay Abdullazade"
-  description="Python engineer in Baku. I build web data pipelines that keep returning the right data: scraping, anti-bot, browser automation."
+  description="Tugay Abdullazade. I write scrapers in Python, mostly for sites with anti-bot protection."
 >
   <section class="intro">
     <h1>Hi, I'm Tugay.</h1>
     <p class="lead">
-      I'm a Python engineer in Baku, Azerbaijan. I build web data pipelines that keep returning the right
-      data: crawlers that survive redesigns and anti-bot systems, and the monitoring that tells me when one
-      quietly stops working.
+      I write scrapers for a living, mostly in Python. I'm based in Baku.
     </p>
     <p>
-      Most of my work sits low in the stack. HTTP and TLS fingerprints, browser automation, a site's own
-      internal APIs, and the reasons a scraper works on my machine but fails somewhere else. I keep crawlers
-      running across 300+ domains protected by Cloudflare, Akamai, DataDome, PerimeterX and Kasada.
+      A lot of my time goes into sites that don't want to be scraped: Cloudflare, Akamai, DataDome,
+      PerimeterX, Kasada. When a crawler gets blocked or starts returning half the data, I'm usually the one
+      figuring out why. Right now that's around 300 domains.
     </p>
     <p class="muted">
-      6,700+ hours, 166 contracts and 100% job success on Upwork (Top Rated Plus). MSc in Computer Science
-      (AI) from Eötvös Loránd University.
+      Most of my work has come through Upwork (Top Rated Plus, 166 contracts). MSc in Computer Science from
+      Eötvös Loránd University in Budapest.
     </p>
   </section>
 
@@ -54,29 +52,26 @@ const date = (d: Date) =>
     <article class="item">
       <h3><a href="https://github.com/tugayabdulla/headless-on-lambda">headless-on-lambda</a></h3>
       <p>
-        Tested setups for running 12 Python browser automation libraries on AWS Lambda: Selenium,
-        SeleniumBase, Playwright, Patchright, Camoufox, nodriver, zendriver, pydoll, crawl4ai and more, in 17
-        recipes across Chrome, Chromium, Firefox and WebKit. CI deploys every recipe to real Lambda each week
-        and records cold and warm call times, peak memory and what each call leaves behind.
-        <a href="https://github.com/tugayabdulla/headless-on-lambda/blob/main/WHY.md">WHY.md</a> explains
-        each failure and its fix.
+        Getting a browser to run on AWS Lambda took me way longer than it should have, so I wrote down
+        setups that actually work: 17 of them, for Selenium, Playwright, Camoufox, nodriver and 8 other
+        libraries. Every week CI deploys all of them to real Lambda and checks they still work.
+        <a href="https://github.com/tugayabdulla/headless-on-lambda/blob/main/WHY.md">WHY.md</a> has what
+        breaks and why.
       </p>
     </article>
 
     <article class="item">
       <h3><a href="https://github.com/tugayabdulla/tripadvisor-reviews-api">tripadvisor-reviews-api</a></h3>
       <p>
-        An async collection pipeline over TripAdvisor's internal GraphQL API, with a FastAPI service on top.
-        It holds 218 million reviews (504 GB in PostgreSQL 16, hash-partitioned 256 ways) and restarts itself:
-        every run appends and resumes, and a watchdog restarts stalled passes. Moving discovery from Selenium
-        to browser cookies replayed through curl_cffi took the browser out of the hot path.
+        Scrapes TripAdvisor through its internal GraphQL API. It's at 218 million reviews now, about 500 GB
+        in Postgres, and it restarts itself when something stalls, so I mostly leave it alone.
       </p>
     </article>
   </section>
 
   <section id="open-source">
     <h2>Open source</h2>
-    <p>Fixes I've contributed to the libraries I use every day.</p>
+    <p>Bugs I ran into in libraries I use, and fixed.</p>
     <h3>Merged</h3>
     <ul class="prs">
       {merged.map((pr) => (
@@ -86,7 +81,7 @@ const date = (d: Date) =>
         </li>
       ))}
     </ul>
-    <h3>In review</h3>
+    <h3>Waiting for review</h3>
     <ul class="prs">
       {inReview.map((pr) => (
         <li>
@@ -114,10 +109,9 @@ const date = (d: Date) =>
   <section id="contact">
     <h2>Contact</h2>
     <p>
-      I'm looking for a role in web data acquisition or data engineering, remote from Baku (GMT+4). Email me
-      at <a href="mailto:abdullazadetuqay@gmail.com">abdullazadetuqay@gmail.com</a>, or find me on
-      <a href="https://www.linkedin.com/in/tugay-abdullazade">LinkedIn</a> and
-      <a href="https://github.com/tugayabdulla">GitHub</a>. My CV is <a href="/cv.pdf">here (PDF)</a>.
+      I'm looking for a job in web data or data engineering, remote. Email is best:
+      <a href="mailto:abdullazadetuqay@gmail.com">abdullazadetuqay@gmail.com</a>. I'm also on
+      <a href="https://www.linkedin.com/in/tugay-abdullazade">LinkedIn</a>. <a href="/cv.pdf">CV (PDF)</a>
     </p>
   </section>
 </Base>
