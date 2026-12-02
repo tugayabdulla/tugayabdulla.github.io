@@ -71,7 +71,7 @@ On page load time, plain Selenium and netwire capture are the same (0.25 vs 0.26
 
 ## What it doesn't do
 
-- Chrome and Edge only. No Firefox, it uses Chrome's DevTools protocol.
+- Chrome, Edge and Firefox. Firefox has a few limits (a response interceptor can't touch the body, and websocket messages aren't captured), listed in the [README](https://github.com/tugayabdulla/selenium-netwire#firefox).
 - No Selenium Grid or remote drivers yet.
 - I've only tested it on Linux.
 
