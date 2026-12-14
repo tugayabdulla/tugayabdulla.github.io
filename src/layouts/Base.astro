@@ -2,8 +2,9 @@
 interface Props {
   title: string;
   description: string;
+  narrow?: boolean;
 }
-const { title, description } = Astro.props;
+const { title, description, narrow = false } = Astro.props;
 const fullTitle = title === "Tugay Abdullazade" ? title : `${title} | Tugay Abdullazade`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const isHome = Astro.url.pathname === "/";
@@ -25,7 +26,7 @@ const isHome = Astro.url.pathname === "/";
     <script is:inline data-goatcounter="https://tugay.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </head>
   <body>
-    <div class="wrap">
+    <div class:list={["wrap", { narrow }]}>
       {!isHome && (
         <header class="bar">
           <a class="home" href="/">Tugay Abdullazade</a>
@@ -70,6 +71,7 @@ const isHome = Astro.url.pathname === "/";
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--fg); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
   .wrap { max-width: 1040px; margin: 0 auto; padding: 48px 40px; }
+  .wrap.narrow { max-width: 780px; }
   @media (max-width: 600px) { .wrap { padding: 32px 18px; } }
   a { color: var(--fg); }
   a:hover { color: var(--accent); }
