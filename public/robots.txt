@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tugayabdulla.github.io/sitemap-index.xml
